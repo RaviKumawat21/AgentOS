@@ -1,0 +1,5 @@
+include:
+  - infrastructure/docker/compose/postgres.yml
+  - infrastructure/docker/compose/redis.yml
+  - infrastructure/docker/compose/qdrant.yml
+  - infrastructure/docker/compose/minio.yml

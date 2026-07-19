@@ -1,0 +1,42 @@
+services:
+
+  qdrant:
+
+    image: qdrant/qdrant:v1.15.5
+
+    container_name: agentos-qdrant
+
+    restart: unless-stopped
+
+    ports:
+      - "${QDRANT_PORT}:6333"
+      - "${QDRANT_GRPC_PORT}:6334"
+
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+    networks:
+      - agentos
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:6333/healthz"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+
+  agentos:
+    external: true
+    name: ${DOCKER_NETWORK}
+
+volumes:
+
+  qdrant_data:
+    name: agentos-qdrant-data
