@@ -1,17 +1,15 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from sqlalchemy import String
-from sqlalchemy.orm import Mapped
-from sqlalchemy.orm import mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.common.models import BaseModel
 
-from __future__ import annotations
-
-from sqlalchemy.orm import relationship
-from typing import TYPE_CHECKING
-
-
 if TYPE_CHECKING:
     from app.models.user import User
+
 
 class Organization(BaseModel):
     __tablename__ = "organizations"
@@ -35,6 +33,7 @@ class Organization(BaseModel):
     )
 
     users: Mapped[list["User"]] = relationship(
-    back_populates="organization",
-    cascade="all, delete-orphan",
+        back_populates="organization",
+        cascade="all, delete-orphan",
+        lazy="select",
     )
